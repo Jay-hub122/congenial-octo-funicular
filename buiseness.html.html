@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wakilah Arabian Delights | Authentic Halal Food in Quiapo</title>
+    <style>
+        /* Modern Reset and Fonts */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #D4AF37; /* Gold theme from banner */
+            --dark: #1e1e1e;
+            --light: #f9f9f9;
+            --accent: #ca1f1f; /* Spicy red accent */
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cta-btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+
+        .hero-btns a {
+            margin: 10px;
+            display: inline-block;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--dark);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+            background-color: white;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+        }
+
+        .feature-card h3 {
+            margin: 15px 0;
+            font-size: 1.4rem;
+        }
+
+        /* Menu Preview Section */
+        .menu-preview {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 10px auto 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-category {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .menu-category h3 {
+            color: var(--accent);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .menu-item span.price {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Review Section */
+        .reviews {
+            background-color: #f1f1f1;
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .review-box {
+            background: white;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .stars {
+            color: #ffcc00;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .review-box p {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .author {
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* Footer / Contact */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .footer-section p {
+            margin-bottom: 10px;
+            color: #bbb;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* Responsive Layout fixes */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 15px; text-align: center; }
+            .nav-links a { margin: 0 10px; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Wakilah <span>Arabian Delights</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <a href="tel:+639660556197" class="cta-btn">Call to Order</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Savor the Taste of Maranao & Arabian Delights!</h1>
+        <p>Experience authentic Halal dishes, legendary rich spices, and freshly grilled Roti. Proudly serving Quiapo's Muslim Town 24 hours a day, 7 days a week.</p>
+        <div class="hero-btns">
+            <a href="#menu" class="cta-btn">View Our 24/7 Menu</a>
+            <a href="#contact" class="btn-secondary">Find Our Location</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <h3>100% Halal Food</h3>
+            <p>Authentic, safe, and traditionally prepared local Maranao and Middle Eastern dishes.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Open 24 Hours</h3>
+            <p>Craving hot soup, heavy lunch, or a late-night sweet Roti at 3 AM? We're always open for you.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Budget Friendly</h3>
+            <p>Heavy meals, filling noodles, and fresh premium fruit shakes ranging affordably from ₱1 – ₱200.</p>
+        </div>
+    </section>
+
+    <section class="menu-preview" id="menu">
+        <h2 class="section-title">Popular Choices</h2>
+        <div class="menu-grid">
+            <div class="menu-category">
+                <h3>Maranao Favorites</h3>
+                <div class="menu-item">
+                    <span>Beef Rendang</span>
+                    <span class="price">₱250</span>
+                </div>
+                <div class="menu-item">
+                    <span>Chicken Piaparan</span>
+                    <span class="price">Authentic</span>
+                </div>
+                <div class="menu-item">
+                    <span>Nasi Goreng Ayam</span>
+                    <span class="price">₱130</span>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3>Fresh Signature Roti</h3>
+                <div class="menu-item">
+                    <span>Roti Canai (Plain)</span>
+                    <span class="price">₱25</span>
+                </div>
+                <div class="menu-item">
+                    <span>Roti Telur (Egg)</span>
+                    <span class="price">₱50</span>
+                </div>
+                <div class="menu-item">
+                    <span>Roti Pisang (Banana)</span>
+                    <span class="price">₱50</span>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3>Noodles & Shakes</h3>
+                <div class="menu-item">
+                    <span>Mee Goreng Chicken</span>
+                    <span class="price">₱120</span>
+                </div>
+                <div class="menu-item">
+                    <span>Mango Graham Shake</span>
+                    <span class="price">₱120</span>
+                </div>
+                <div class="menu-item">
+                    <span>Iced Teh Tarik</span>
+                    <span class="price">₱60</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="review-box">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"A simple local eatery in Quiapo’s Muslim Town serving Maranao favorites like Beef Rendang and Chicken Piaparan. The food tastes good and seems quite authentic, though it leans on the spicy side, which is a signature of many Maranao dishes."</p>
+            <div class="author">- Liza Lakwatchera (Google Local Guide)</div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Wakilah Arabian Delights</h3>
+                <p>Bringing you the unique blend of aromatic spices and home-cooked tradition right to the heart of Manila.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Store Information</h3>
+                <p>📍 <strong>Address:</strong> 323-348 Elizondo St, Quiapo, Manila</p>
+                <p>⏰ <strong>Hours:</strong> Open 24 Hours / 7 Days a Week</p>
+                <p>💵 <strong>Payment:</strong> Cash-Only Accepted</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📞 +63 966 055 6197</p>
+                <p>📞 0956 930 7084</p>
+                <p>🌐 Facebook: @Wakilah Arabian Delights</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Wakilah Halal Food Restaurant. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
